@@ -1,0 +1,455 @@
+{
+	"info": {
+		"_postman_id": "4ee6bb9a-7daa-4c69-b467-700861022f2d",
+		"name": "Dock",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Person",
+			"item": [
+				{
+					"name": "Get",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/persons/:idPerson",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons",
+								":idPerson"
+							],
+							"variable": [
+								{
+									"key": "idPerson",
+									"value": "0ea4ea08-9d94-4fd0-9648-9ea5c737786a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/persons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Neudson\",\n    \"cpf\": \"10028065425\",\n    \"birthDate\": \"1995-12-17\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/persons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Neudson jose \",\n    \"cpf\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/persons/:idPerson",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"persons",
+								":idPerson"
+							],
+							"variable": [
+								{
+									"key": "idPerson",
+									"value": "1d942f7b-8613-4152-a328-35435ae6247e"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "81cf329b-8330-4258-a16c-f9e568b99f59",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "5c588c83-558b-469d-94a6-445fdcaefeb2",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"personId\": \"0ea4ea08-9d94-4fd0-9648-9ea5c737786a\",\n\"withdrawLimit\":1200,\n\"accountType\":1,\n\"balance\":1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFmNzZhZmQyLTcxOGItNGIxYS04YmI4LWIyZmEyM2RjNjg1OSIsImlhdCI6MTU5MDE0NjYxNywiZXhwIjoxNTkwNzUxNDE3fQ.RYDuVvgtySdkIHL0s_QtdkA_mPTgM9MfC1SyFUdqT5I",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/:idAccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								":idAccount"
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "0ea4ea08-9d94-4fd0-9648-9ea5c737786a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Block",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/:idAccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								":idAccount"
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "23cf0e11-87de-46e3-809e-75807e1832fd"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deposity",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFmNzZhZmQyLTcxOGItNGIxYS04YmI4LWIyZmEyM2RjNjg1OSIsImlhdCI6MTU5MTAxODUxNCwiZXhwIjoxNTkxNjIzMzE0fQ.cIHTqyhdnT8pty-WSCCfMor0ESxuTL5PFkfqjP05BtI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"deposity\": 2000.27\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/deposity/:idAccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"deposity",
+								":idAccount"
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "23cf0e11-87de-46e3-809e-75807e1832fd"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Whitdraw",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"withdraw\": 0.5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/whitdraw/:idAccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"whitdraw",
+								":idAccount"
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "236218b8-3de9-469a-ae5e-dfbcf7f35b19"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Balance",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjFmNzZhZmQyLTcxOGItNGIxYS04YmI4LWIyZmEyM2RjNjg1OSIsImlhdCI6MTU5MDE0NjYxNywiZXhwIjoxNTkwNzUxNDE3fQ.RYDuVvgtySdkIHL0s_QtdkA_mPTgM9MfC1SyFUdqT5I",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/accounts/balance/:idAccount",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"accounts",
+								"balance",
+								":idAccount"
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "bc1f0581-1ea3-405c-8505-4e9c7ff769fc"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		},
+		{
+			"name": "Transaction",
+			"item": [
+				{
+					"name": "List",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/transactions/account/:idAccount?startDate=2020-06-10&endDate=2020-06-12&page=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"transactions",
+								"account",
+								":idAccount"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2020-06-10"
+								},
+								{
+									"key": "endDate",
+									"value": "2020-06-12"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								}
+							],
+							"variable": [
+								{
+									"key": "idAccount",
+									"value": "bc1f0581-1ea3-405c-8505-4e9c7ff769fc"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"protocolProfileBehavior": {}
+		}
+	],
+	"protocolProfileBehavior": {}
+}

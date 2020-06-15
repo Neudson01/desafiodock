@@ -1,0 +1,458 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Desafio Dock",
+    "description": "",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "host": "127.0.0.1:3333",
+  "basePath": "/api/v1",
+  "tags": [
+    {
+      "name": "Persons",
+      "description": "API for Persons in the system"
+    }
+  ],
+  "schemes": [
+    "http"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/persons": {
+      "post": {
+        "tags": [
+          "Persons"
+        ],
+        "description": "Create new person in system",
+        "parameters": [
+          {
+            "name": "person",
+            "in": "body",
+            "description": "person that we want to create",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Create a new person in system",
+        "responses": {
+          "200": {
+            "description": "New person is created",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Persons"
+        ],
+        "summary": "Get all persons in system",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Persons"
+            }
+          }
+        }
+      }
+    },
+    "/persons/{idPerson}": {
+      "parameters": [
+        {
+          "name": "idPerson",
+          "in": "path",
+          "required": true,
+          "description": "ID of person that we want to find",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Persons"
+        ],
+        "summary": "Get person with given ID",
+        "responses": {
+          "200": {
+            "description": "Person is found",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update person with give ID",
+        "tags": [
+          "Persons"
+        ],
+        "parameters": [
+          {
+            "name": "person",
+            "in": "body",
+            "description": "Person with new values of properties",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Person is updated",
+            "schema": {
+              "$ref": "#/definitions/Person"
+            }
+          }
+        }
+      }
+    },
+    "/accounts": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "description": "Create new account in system",
+        "parameters": [
+          {
+            "name": "account",
+            "in": "body",
+            "description": "Account that we want to create",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Create a new account in system",
+        "responses": {
+          "200": {
+            "description": "New account is created",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        }
+      }
+    },
+    "/accounts/{idAccount}": {
+      "parameters": [
+        {
+          "name": "idAccount",
+          "in": "path",
+          "required": true,
+          "description": "ID of acount that we want block",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "description": "Get an account in system",
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Get an account",
+        "responses": {
+          "200": {
+            "description": "Get an account",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Accounts"
+        ],
+        "description": "Block an account in system",
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Block an account",
+        "responses": {
+          "200": {
+            "description": "Block an account",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        }
+      }
+    },
+    "/accounts/deposity/{idAccount}": {
+      "parameters": [
+        {
+          "name": "idAccount",
+          "in": "path",
+          "required": true,
+          "description": "ID of acount that we want deposity",
+          "type": "string"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "description": "Desposity a value in an account",
+        "parameters": [
+          {
+            "name": "account",
+            "in": "body",
+            "description": "Deposity that we want perform",
+            "schema": {
+              "$ref": "#/definitions/Deposity"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Perform a deposity in an account",
+        "responses": {
+          "200": {
+            "description": "The deposity is performed",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        }
+      }
+    },
+    "/accounts/whitdraw/{idAccount}": {
+      "parameters": [
+        {
+          "name": "idAccount",
+          "in": "path",
+          "required": true,
+          "description": "ID of acount that we want whitdraw",
+          "type": "string"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "description": "Create new account in system",
+        "parameters": [
+          {
+            "name": "account",
+            "in": "body",
+            "description": "Whitdraw that we want to perform",
+            "schema": {
+              "$ref": "#/definitions/WhitDraw"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "summary": "Perform a whitdrawn in an account",
+        "responses": {
+          "200": {
+            "description": "Whitdraw a value from an account",
+            "schema": {
+              "$ref": "#/definitions/Account"
+            }
+          }
+        }
+      }
+    },
+    "/accounts/balance/{idAccount}": {
+      "parameters": [
+        {
+          "name": "idAccount",
+          "in": "path",
+          "required": true,
+          "description": "ID of acount that we want get the balance",
+          "type": "string"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Get the balance from on account",
+        "responses": {
+          "200": {
+            "description": "The balance is returned",
+            "schema": {
+              "$ref": "#/definitions/Balance"
+            }
+          }
+        }
+      }
+    },
+    "/transactions/account/{idAcccount}": {
+      "parameters": [
+        {
+          "name": "idAccount",
+          "in": "path",
+          "required": true,
+          "description": "ID of account that we want to get transactions",
+          "type": "string"
+        },
+        {
+          "name": "startDate",
+          "in":"query",
+          "type":"string",
+          "format": "date"
+        },
+        {
+          "name": "endDate",
+          "in":"query",
+          "type":"string",
+          "format": "date"
+        },
+        {
+          "name": "page",
+          "in":"query",
+          "type":"number"
+        },
+        {
+          "name": "pageSize",
+          "in":"query",
+          "type":"number"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Get transactions with given account id",
+        "responses": {
+          "200": {
+            "description": "Transaction is Found",
+            "schema": {
+              "$ref": "#/definitions/Transactions"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Person": {
+      "required": [
+        "name",
+        "cpf",
+        "birthDate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "uniqueItems": true
+        },
+        "name": {
+          "type": "string",
+          "uniqueItems": true
+        },
+        "cpf": {
+          "type": "string"
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "Persons": {
+      "type": "array",
+      "$ref": "#/definitions/Person"
+    },
+    "Account": {
+      "required": [
+        "personId",
+        "withdrawLimit",
+        "accountType",
+        "balance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "uniqueItems": true
+        },
+        "personId": {
+          "type": "string",
+          "uniqueItems": true
+        },
+        "withdrawLimit": {
+          "type": "number"
+        },
+        "accountType": {
+          "type": "number"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "active":{
+          "type": "boolean"
+        },
+        "creationDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Accounts": {
+      "type": "array",
+      "$ref": "#/definitions/Account"
+    },
+    "Transaction": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "uniqueItems": true
+        },
+        "value": {
+          "type": "string"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "transactionDate": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "Transactions": {
+      "type": "array",
+      "$ref": "#/definitions/Transaction"
+    },
+    "Whitdraw": {
+      "required": [
+        "balance"
+      ]
+    },
+    "Deposity": {
+      "required": [
+        "deposity"
+      ]
+    },
+    "Balance": {
+      "properties":{
+        "balance": {
+          "type": "number"
+        }
+      }
+    }  
+  }
+}

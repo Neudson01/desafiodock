@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+
+  nodejs-desafio-dock:
+    container_name: nodejs-desafio-dock
+    build: '.'
+    environment:
+      - DB_HOST=postgres-desafio-dock
+      - DB_USER=postgres
+      - DB_PASS=dock
+      - DB_NAME=dock
+      - DB_PORT=5432
+    depends_on:
+      - postgres-desafio-dock
+    networks:
+      - app-connect
+    ports:
+      - '3333:3333'
+
+  postgres-desafio-dock:
+    container_name: postgres-desafio-dock
+    image: postgres:11
+    restart: unless-stopped
+    environment: 
+      - POSTGRES_DB=dock
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=dock
+    networks:
+      - app-connect
+    ports:
+      - '5432:5432'
+
+networks:
+  app-connect:
+      driver: bridge
