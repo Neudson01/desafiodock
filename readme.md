@@ -6,12 +6,11 @@
 - banco de dados postgres (para facilitar docker)
 - yarn
 
-### Para executar o projeto é necessário a criação de dois arquivos :
+### Para executar o projeto é necessário a criação do seguinte arquivo :
 
 1. .env
-2. .env.test
 
-Ambos devem serguir o template do .env.sample ou copiar o template a seguir: 
+Que deve serguir o template do .env.sample ou copiar o template a seguir: 
 
 ```jsx
 DB_HOST=ip do banco de dados
